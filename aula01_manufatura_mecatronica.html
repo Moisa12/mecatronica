@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 01 - Processos de Manufatura e Sistemas Automatizados | Fundamentos da Mecatrônica</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Fixa -->
+  <header class="topo">
+    <div class="container-nav">
+      <div class="marca">
+        <span class="badge-curso">Fundamentos da Mecatrônica • 40h</span>
+        <h1>Aula 01: Processos de Manufatura e Mecatrônica</h1>
+      </div>
+      <button class="btn-menu" id="btnMenu" aria-label="Abrir menu">&#9776;</button>
+      <nav class="menu-secoes" id="menuSecoes">
+        <a href="#competencia" class="nav-link ativo">Objetivos</a>
+        <a href="#automacao" class="nav-link">1.1 Automação</a>
+        <a href="#mecatronica" class="nav-link">1.2 Mecatrônica</a>
+        <a href="#manufatura" class="nav-link">2. Manufatura</a>
+        <a href="#setores" class="nav-link">2.2 Setores Industriais</a>
+        <a href="#quiz" class="nav-link destaque-quiz">Avaliação (10 Questões)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container">
+
+    <!-- Banner de Boas-Vindas e Competência -->
+    <section id="competencia" class="hero">
+      <div class="hero-texto">
+        <span class="etiqueta">Capacidade Técnica 01</span>
+        <h2>Analisar os Processos de Manufatura Relacionados à Mecatrônica em Ambientes Industriais</h2>
+        <p>Nesta aula inaugural, vamos explorar como a automação e a mecatrônica estruturam as fábricas modernas e analisar o funcionamento técnico de quatro setores-chave da manufatura industrial: <strong>Alimentício, Automotivo, Metalmecânico e Farmacêutico</strong>.</p>
+        <p class="dica-pullup">💡 <strong>Dica de leitura:</strong> Passe o mouse (ou toque no celular/tablet) sobre os termos técnicos sublinhados em verde para abrir o balão explicativo (<em>pull-up</em>).</p>
+        <div class="objetivos-box">
+          <h3>Roteiro de Conteúdos Formativos:</h3>
+          <ul>
+            <li><strong>1. Sistemas Automatizados:</strong> Definição e aplicações da <em>Automação</em> e da <em>Mecatrônica</em>.</li>
+            <li><strong>2. Processos de Manufatura:</strong> Definição geral e análise aplicada por segmento industrial.</li>
+            <li><strong>Atividade Prática de Fixação:</strong> 10 questões contextualizadas na realidade industrial com feedback imediato.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1.1: SISTEMAS AUTOMATIZADOS - AUTOMAÇÃO -->
+    <section id="automacao" class="secao-card">
+      <div class="secao-header">
+        <span class="numero-secao">1.1</span>
+        <h2>Sistemas Automatizados: Automação</h2>
+      </div>
+
+      <div class="texto-destaque">
+        <strong>1.1.1. Definição:</strong> Segundo os referenciais técnicos da área industrial (SENAI / UFSM), <strong>automação</strong> é a tecnologia que integra sistemas mecânicos, eletroeletrônicos e computacionais para operar e controlar processos produtivos de forma autônoma, reduzindo ou eliminando a intervenção humana direta no ciclo operacional.
+      </div>
+
+      <div class="grid-2">
+        <div class="card-info borda-azul">
+          <h3>Como Funciona um Sistema Automatizado?</h3>
+          <p>Todo sistema automatizado opera em um ciclo contínuo de percepção, decisão e ação:</p>
+          <ul>
+            <li><strong>Sensores (Percepção):</strong> Medem variáveis do processo como temperatura, pressão, nível, posição ou presença;</li>
+            <li><strong>Controladores (Decisão):</strong> CLPs, relés programáveis ou computadores industriais processam a lógica;</li>
+            <li><strong>Atuadores (Ação):</strong> Motores elétricos, cilindros pneumáticos e válvulas executam o trabalho físico.</li>
+          </ul>
+        </div>
+
+        <div class="card-info borda-verde">
+          <h3>1.1.2. Aplicações na Indústria</h3>
+          <ul>
+            <li><strong>Controle de Processos Contínuos:</strong> Regulação automática de vazão, temperatura e pressão em caldeiras, reatores químicos e pasteurizadores;</li>
+            <li><strong>Movimentação e Logística:</strong> Esteiras transportadoras inteligentes, sistemas de paletização e veículos guiados automaticamente (AGVs);</li>
+            <li><strong>Manufatura Discreta:</strong> Linhas de montagem seriadas, máquinas de envase e empacotamento em alta velocidade;</li>
+            <li><strong>Supervisão e Telemetria:</strong> Sistemas <span class="termo-pullup" tabindex="0" data-titulo="SCADA (Supervisory Control and Data Acquisition)" data-desc="Sistema de Supervisão e Aquisição de Dados: software industrial que coleta dados dos sensores e CLPs em tempo real, exibindo telas gráficas para o operador monitorar e comandar a fábrica.">SCADA</span> e redes industriais (<span class="termo-pullup" tabindex="0" data-titulo="IIoT (Industrial Internet of Things)" data-desc="Internet das Coisas Industrial: conexão de sensores, máquinas e controladores à rede para troca contínua de dados, análise preditiva de falhas e otimização inteligente da produção.">IIoT</span>) para monitoramento em tempo real.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comparativo Interativo Malha Aberta x Malha Fechada -->
+      <div class="interativo-box">
+        <h3>Explorador Técnico: Tipos de Controle na Automação</h3>
+        <div class="tabs-controle">
+          <button class="tab-btn ativo" onclick="mostrarControle('aberta', this)">Malha Aberta</button>
+          <button class="tab-btn" onclick="mostrarControle('fechada', this)">Malha Fechada (Realimentação)</button>
+          <button class="tab-btn" onclick="mostrarControle('niveis', this)">Pirâmide da Automação</button>
+        </div>
+        <div id="painel-controle" class="tab-painel">
+          <h4>Controle em Malha Aberta</h4>
+          <p><strong>Princípio:</strong> O controlador envia um comando ao atuador sem verificar se o resultado desejado foi realmente atingido na saída.</p>
+          <p><strong>Exemplo Industrial:</strong> Uma esteira transportadora acionada por temporizador durante 10 segundos, independentemente de a peça ter chegado ao fim do curso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1.2: SISTEMAS AUTOMATIZADOS - MECATRÔNICA -->
+    <section id="mecatronica" class="secao-card">
+      <div class="secao-header">
+        <span class="numero-secao">1.2</span>
+        <h2>Sistemas Automatizados: Mecatrônica</h2>
+      </div>
+
+      <div class="texto-destaque">
+        <strong>1.2.1. Definição:</strong> A <strong>mecatrônica</strong> é a integração sinérgica entre a <strong>engenharia mecânica, a eletroeletrônica, o controle automático e a computação</strong> aplicada ao projeto, fabricação e operação de produtos e processos industriais inteligentes.
+      </div>
+
+      <p>Mais do que apenas somar disciplinas, a mecatrônica projeta a máquina como um conjunto único: mecanismos precisos são acionados por motores e atuadores eletropneumáticos, comandados por eletrônica embarcada e algoritmos de software.</p>
+
+      <div class="pilares-grid" style="margin-top: 1.25rem;">
+        <div class="pilar">
+          <strong>Mecânica de Precisão:</strong><br>Estruturas, cinemática, transmissões, fusos de esferas, guias lineares e atuadores pneumáticos/hidráulicos.
+        </div>
+        <div class="pilar">
+          <strong>Eletroeletrônica:</strong><br>Sensores industriais, inversores de frequência, servomotores, fontes, painéis e circuitos de potência.
+        </div>
+        <div class="pilar">
+          <strong>Computação e Controle:</strong><br>Programação de CLPs, microcontroladores, IHMs, sistemas de visão computacional e redes industriais.
+        </div>
+      </div>
+
+      <div class="card-info borda-azul">
+        <h3>1.2.2. Aplicações da Mecatrônica na Manufatura</h3>
+        <ul>
+          <li><strong>Máquinas-Ferramenta CNC:</strong> Centros de usinagem de múltiplos eixos que combinam estrutura mecânica rígida, servomotores e comandos numéricos computadorizados;</li>
+          <li><strong>Robótica Industrial e Colaborativa (Cobots):</strong> Braços robóticos articulados para soldagem, pintura, manipulação de cargas e montagem de precisão;</li>
+          <li><strong>Sistemas de Visão e Inspeção de Qualidade:</strong> Câmeras industriais integradas a atuadores pneumáticos que rejeitam peças fora de especificação em milissegundos;</li>
+          <li><strong>Células Flexíveis de Manufatura (FMS):</strong> Estações mecatrônicas modulares capazes de fabricar diferentes famílias de produtos com reconfiguração rápida.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2.1: PROCESSOS DE MANUFATURA - DEFINIÇÃO -->
+    <section id="manufatura" class="secao-card">
+      <div class="secao-header">
+        <span class="numero-secao">2.1</span>
+        <h2>Processos de Manufatura: Definição e Fundamentos</h2>
+      </div>
+
+      <div class="texto-destaque">
+        <strong>2.1. Definição:</strong> <strong>Manufatura</strong> é o conjunto de operações físicas, químicas, mecânicas ou de montagem que transformam matérias-primas e insumos em produtos acabados ou componentes com maior valor agregado, atendendo a especificações técnicas de qualidade, prazo e custo.
+      </div>
+
+      <div class="grid-2">
+        <div class="card-info borda-verde">
+          <h3>Classificação Quanto ao Fluxo Produtivo</h3>
+          <ul>
+            <li><strong>Processos Discretos (Manufatura de Peças):</strong> Produção de unidades individuais identificáveis, com intensa movimentação mecânica (ex: autopeças, eletrodomésticos, usinagem);</li>
+            <li><strong>Processos Contínuos ou em Batelada (Lotes):</strong> Transformação físico-química em fluxo ininterrupto ou por receitas fechadas (ex: bebidas, medicamentos, laticínios).</li>
+          </ul>
+        </div>
+
+        <div class="card-info borda-azul">
+          <h3>O Papel do Técnico em Mecatrônica</h3>
+          <p>Em qualquer linha de manufatura, o profissional analisa o processo para garantir:</p>
+          <ul>
+            <li>Sincronismo entre sensores, atuadores eletropneumáticos e CLPs;</li>
+            <li>Repetibilidade dimensional e controle rigoroso de variáveis;</li>
+            <li>Segurança operacional (<span class="termo-pullup" tabindex="0" data-titulo="NR-12 (Norma Regulamentadora nº 12)" data-desc="Norma brasileira do Ministério do Trabalho que define requisitos obrigatórios de segurança para máquinas e equipamentos (como cortinas de luz, botões de emergência, enclausuramento e relés de segurança) para proteger os trabalhadores.">NR-12</span>) e redução de paradas não programadas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2.2: TIPOS DE PROCESSOS DE MANUFATURA POR SETOR -->
+    <section id="setores" class="secao-card">
+      <div class="secao-header">
+        <span class="numero-secao">2.2</span>
+        <h2>Tipos de Processos de Manufatura na Indústria</h2>
+      </div>
+      <p>Cada segmento industrial impõe requisitos específicos de velocidade, precisão, higiene e rastreabilidade aos sistemas mecatrônicos. Analise abaixo os quatro setores previstos na ementa:</p>
+
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <!-- 2.2.1 Alimentício -->
+        <div class="card-tipo">
+          <div class="topo-card verde">2.2.1. Processo Alimentício</div>
+          <div class="corpo-card">
+            <p><strong>Características do Processo:</strong> Produção em altíssima velocidade (fluxo contínuo e bateladas), sujeita a normas sanitárias rigorosas e lavagens frequentes (<em>washdown</em>).</p>
+            <p><strong>Tecnologias Mecatrônicas:</strong></p>
+            <ul>
+              <li>Atuadores e válvulas em aço inoxidável (<span class="termo-pullup" tabindex="0" data-titulo="Grau de Proteção IP67 / IP69K" data-desc="Classificação internacional de vedação de equipamentos: IP67 garante proteção total contra poeira e imersão temporária em água; IP69K garante resistência contra jatos de água em alta pressão e alta temperatura durante higienizações industriais.">IP67/IP69K</span>);</li>
+              <li>Dosadoras volumétricas, envasadoras, seladoras e rotuladoras sincronizadas por servomotores;</li>
+              <li>Sensores ópticos, detectores de metais e balanças dinâmicas (<em>checkweighers</em>) para controle de peso e rejeição automática.</li>
+            </ul>
+            <div class="exemplo-tag">Foco Técnico: Higiene sanitária, velocidade de envase e controle térmico (pasteurização/resfriamento).</div>
+          </div>
+        </div>
+
+        <!-- 2.2.2 Automotivo -->
+        <div class="card-tipo">
+          <div class="topo-card azul">2.2.2. Processo Automotivo</div>
+          <div class="corpo-card">
+            <p><strong>Características do Processo:</strong> Manufatura discreta seriada de alta complexidade, organizada em células sincronizadas (estamparia, funilaria, pintura e montagem final).</p>
+            <p><strong>Tecnologias Mecatrônicas:</strong></p>
+            <ul>
+              <li>Robôs industriais articulados para solda a ponto, solda <span class="termo-pullup" tabindex="0" data-titulo="Solda MIG/MAG (GMAW)" data-desc="Processos de soldagem a arco elétrico com eletrodo consumível contínuo (arame) e proteção gasosa: MIG (Metal Inert Gas) usa gás inerte (como argônio); MAG (Metal Active Gas) usa gás ativo (como CO2 ou misturas), muito usado em chapas automotivas.">MIG/MAG</span> e pintura eletrostática;</li>
+              <li>Sistemas eletropneumáticos de fixação (<em>clamps</em>) e gabaritos automatizados;</li>
+              <li>Parafusadeiras eletrônicas com controle de torque e ângulo interligadas ao sistema de rastreabilidade (MES).</li>
+            </ul>
+            <div class="exemplo-tag">Foco Técnico: Alta repetibilidade, segurança NR-12 (cortinas de luz/scanners) e rastreabilidade peça a peça.</div>
+          </div>
+        </div>
+
+        <!-- 2.2.3 Metalmecânico -->
+        <div class="card-tipo">
+          <div class="topo-card azul-escuro">2.2.3. Processo Metalmecânico</div>
+          <div class="corpo-card">
+            <p><strong>Características do Processo:</strong> Transformação mecânica e térmica de metais por meio de usinagem, conformação, corte, dobra, fundição e soldagem.</p>
+            <p><strong>Tecnologias Mecatrônicas:</strong></p>
+            <ul>
+              <li>Tornos e centros de usinagem CNC com troca automática de ferramentas (ATC);</li>
+              <li>Prensas hidráulicas e excêntricas com alimentação pneumática automática de chapas;</li>
+              <li>Máquinas de corte a laser/plasma guiadas por servocontrole e sistemas de medição dimensional a laser.</li>
+            </ul>
+            <div class="exemplo-tag">Foco Técnico: Precisão micrométrica, controle de força/avanço e integridade mecânica.</div>
+          </div>
+        </div>
+
+        <!-- 2.2.4 Farmacêutico -->
+        <div class="card-tipo">
+          <div class="topo-card verde">
+            <span class="termo-pullup pullup-header" tabindex="0" data-titulo="2.2.4. Processo Farmacêutico" data-desc="Segmento industrial dedicado à fabricação de medicamentos e insumos de saúde sob normas sanitárias rigorosas (BPF/ANVISA), exigindo ambientes controlados (salas limpas), precisão de dosagem e rastreabilidade total.">2.2.4. Processo Farmacêutico</span>
+          </div>
+          <div class="corpo-card">
+            <p><strong>Características do Processo:</strong> Produção regulada por Boas Práticas de Fabricação (BPF / ANVISA), operando em salas limpas com controle estrito de contaminação e lote.</p>
+            <p><strong>Tecnologias Mecatrônicas:</strong></p>
+            <ul>
+              <li>Compressoras de comprimidos, encapsuladoras e linhas de envase asséptico de precisão;</li>
+              <li>Blisteradoras e encartuchadeiras automatizadas com servoacionamento;</li>
+              <li>Sistemas de visão artificial para leitura de códigos <span class="termo-pullup" tabindex="0" data-titulo="Código DataMatrix" data-desc="Código de barras bidimensional (2D) em formato quadrado ou retangular capaz de armazenar grande quantidade de dados (lote, validade, número de série único) em espaço reduzido, exigido na rastreabilidade farmacêutica.">DataMatrix</span> (serialização) e verificação de bulas e lacres.</li>
+            </ul>
+            <div class="exemplo-tag">Foco Técnico: Zero contaminação, validação de processos e rastreabilidade total de lotes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estudo de Caso Interativo por Setor -->
+      <div class="interativo-box">
+        <h3>Análise Prática de Bancada: Selecione um Setor para Diagnosticar</h3>
+        <p>Clique em um setor industrial para visualizar um exemplo real de aplicação mecatrônica integrada:</p>
+        <div class="simulador-controles">
+          <button class="btn-sim" onclick="analisarSetor('alimenticio')">2.2.1 Linha de Bebidas</button>
+          <button class="btn-sim" onclick="analisarSetor('automotivo')">2.2.2 Célula de Solda Automotiva</button>
+          <button class="btn-sim" onclick="analisarSetor('metalmecanico')">2.2.3 Célula CNC Metalmecânica</button>
+          <button class="btn-sim" onclick="analisarSetor('farmaceutico')">2.2.4 Linha de Blisters Farmacêuticos</button>
+        </div>
+        <div id="painel-setor" class="resultado-sim">
+          Selecione um dos setores acima para analisar os sensores, atuadores e controles envolvidos.
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE AVALIAÇÃO: 10 QUESTÕES INTERATIVAS -->
+    <section id="quiz" class="secao-card secao-quiz">
+      <div class="secao-header">
+        <span class="numero-secao">&#10003;</span>
+        <h2>Avaliação Diagnóstica: 10 Questões sobre Manufatura e Mecatrônica</h2>
+      </div>
+      <p>Responda às <strong>10 questões</strong> abaixo para testar sua capacidade de analisar sistemas automatizados e processos de manufatura. O feedback explicativo aparece imediatamente após cada escolha.</p>
+
+      <div class="barra-progresso-container">
+        <div class="barra-progresso-info">
+          <span id="texto-progresso">Respondidas: 0 de 10</span>
+          <span id="placar-parcial">Acertos: 0</span>
+        </div>
+        <div class="barra-fundo">
+          <div class="barra-preenchimento" id="barraProgresso"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container">
+        <!-- Renderizado via JavaScript offline -->
+      </div>
+
+      <div class="quiz-acoes">
+        <button id="btnFinalizar" class="btn-principal" onclick="finalizarQuiz()">Calcular Pontuação Final</button>
+        <button id="btnReiniciar" class="btn-secundario" onclick="reiniciarQuiz()">Refazer Avaliação</button>
+      </div>
+
+      <div id="painel-resultado" class="painel-resultado oculto"></div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Curso de Aperfeiçoamento Profissional: <strong>Fundamentos da Mecatrônica (40h)</strong> — Aula 01 (Modo Offline).</p>
+  </footer>
+
+  <!-- Balão Flutuante (Pull-up) Global -->
+  <div id="pullup-balao" class="pullup-balao oculto" role="tooltip">
+    <div class="pullup-cabecalho">
+      <span id="pullup-titulo"></span>
+      <button type="button" class="pullup-fechar" id="pullup-fechar" aria-label="Fechar explicação">&times;</button>
+    </div>
+    <p id="pullup-texto"></p>
+  </div>
+
+  <script>
+    // 1. Navegação Mobile e Scroll Spy
+    const btnMenu = document.getElementById('btnMenu');
+    const menuSecoes = document.getElementById('menuSecoes');
+    btnMenu.addEventListener('click', () => {
+      menuSecoes.classList.toggle('aberto');
+    });
+
+    const secoes = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let atual = '';
+      secoes.forEach(sec => {
+        const topoSecao = sec.offsetTop - 130;
+        if (window.scrollY >= topoSecao) {
+          atual = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('ativo');
+        if (link.getAttribute('href') === '#' + atual) {
+          link.classList.add('ativo');
+        }
+      });
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuSecoes.classList.remove('aberto');
+      });
+    });
+
+    // 2. Abas Interativas (Seção 1.1) com termos pull-up integrados
+    const dadosControle = {
+      aberta: {
+        titulo: 'Controle em Malha Aberta',
+        p1: '<strong>Princípio:</strong> O controlador envia um comando ao atuador sem verificar se o resultado desejado foi realmente atingido na saída.',
+        p2: '<strong>Exemplo Industrial:</strong> Uma esteira transportadora acionada por temporizador durante 10 segundos, independentemente de a peça ter chegado ao fim do curso.'
+      },
+      fechada: {
+        titulo: 'Controle em Malha Fechada (Realimentação)',
+        p1: '<strong>Princípio:</strong> Sensores medem continuamente a variável de saída e enviam o sinal de volta ao controlador (<span class="termo-pullup" tabindex="0" data-titulo="CLP (Controlador Lógico Programável)" data-desc="Computador industrial robusto projetado para operar no chão de fábrica, lendo sinais de sensores nas entradas, executando lógica programada e acionando atuadores nas saídas.">CLP</span>), que compara com o valor desejado (<span class="termo-pullup" tabindex="0" data-titulo="Setpoint (Valor de Referência)" data-desc="Valor alvo ou desejado que se programa no controlador para uma variável do processo (ex: temperatura de 85 °C, pressão de 6 bar ou posição de 150 mm).">setpoint</span>) e corrige eventuais desvios.',
+        p2: '<strong>Exemplo Industrial:</strong> Controle de temperatura de um forno de tratamento térmico ou posicionamento preciso de um eixo CNC com encoder.'
+      },
+      niveis: {
+        titulo: 'Pirâmide da Automação Industrial',
+        p1: '<strong>Chão de Fábrica (Níveis 1 e 2):</strong> Sensores, atuadores, CLPs e IHMs que executam o controle direto das máquinas em tempo real.',
+        p2: '<strong>Supervisão e Gestão (Níveis 3 a 5):</strong> Sistemas <span class="termo-pullup" tabindex="0" data-titulo="SCADA (Supervisory Control and Data Acquisition)" data-desc="Sistema de Supervisão e Aquisição de Dados: software que permite monitorar variáveis, visualizar alarmes e controlar processos industriais graficamente.">SCADA</span>, <span class="termo-pullup" tabindex="0" data-titulo="MES (Manufacturing Execution System)" data-desc="Sistema de Execução da Manufatura: gerencia e rastreia em tempo real a produção no chão de fábrica, conectando ordens de fabricação, qualidade e eficiência das máquinas (OEE).">MES</span> (controle da produção) e <span class="termo-pullup" tabindex="0" data-titulo="ERP (Enterprise Resource Planning)" data-desc="Sistema Integrado de Gestão Empresarial: software corporativo no topo da pirâmide que gerencia vendas, compras, estoque, finanças e planejamento geral da empresa.">ERP</span> (planejamento empresarial).'
+      }
+    };
+
+    function mostrarControle(chave, botao) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('ativo'));
+      botao.classList.add('ativo');
+      const painel = document.getElementById('painel-controle');
+      painel.innerHTML = `
+        <h4>${dadosControle[chave].titulo}</h4>
+        <p>${dadosControle[chave].p1}</p>
+        <p>${dadosControle[chave].p2}</p>
+      `;
+    }
+
+    // 3. Análise Interativa por Setor (Seção 2.2) com pull-up em Embalagem Blister
+    function analisarSetor(setor) {
+      const painel = document.getElementById('painel-setor');
+      const textos = {
+        alimenticio: '<strong>Diagnóstico — Setor Alimentício (Linha de Envase):</strong><br>• <em>Sensores:</em> Fotocélulas de presença de garrafa, sensores de nível e temperatura de pasteurização.<br>• <em>Atuadores:</em> Válvulas pneumáticas sanitárias em inox e servomotores de rotulagem.<br>• <em>Requisito Crítico:</em> Grau de proteção IP69K para higienização química e rejeição automática de frascos sem tampa.',
+        automotivo: '<strong>Diagnóstico — Setor Automotivo (Soldagem de Carroceria):</strong><br>• <em>Sensores:</em> Sensores indutivos de confirmação de peça no gabarito e scanners de segurança NR-12.<br>• <em>Atuadores:</em> Cilindros pneumáticos de fixação (<em>clamps</em>) e robôs articulados de solda a ponto.<br>• <em>Requisito Crítico:</em> Sincronismo rigoroso entre fixação mecânica e trajetória do robô, com registro de corrente de solda.',
+        metalmecanico: '<strong>Diagnóstico — Setor Metalmecânico (Usinagem CNC):</strong><br>• <em>Sensores:</em> Encoders lineares/rotativos de alta resolução e apalpadores de medição de ferramenta.<br>• <em>Atuadores:</em> Servomotores nos eixos X, Y, Z e atuadores hidráulicos/pneumáticos na placa de fixação.<br>• <em>Requisito Crítico:</em> Precisão dimensional na casa de milésimos de milímetro e controle de velocidade de corte.',
+        farmaceutico: '<strong>Diagnóstico — Setor Farmacêutico (<span class="termo-pullup" tabindex="0" data-titulo="Embalagem Blister" data-desc="Tipo de embalagem farmacêutica formada por uma cavidade plástica (PVC/PVDC) ou de alumínio moldada a quente onde os comprimidos ou cápsulas são alojados e selados por uma lâmina de alumínio termosselável.">Embalagem Blister</span>):</strong><br>• <em>Sensores:</em> Câmeras de visão computacional para inspeção de comprimidos inteiros e leitura de lote/validade.<br>• <em>Atuadores:</em> Cilindros pneumáticos de alta velocidade para ejeção de cartelas defeituosas.<br>• <em>Requisito Crítico:</em> Ambiente limpo (BPF), rastreabilidade total e garantia de zero falha na embalagem.'
+      };
+      painel.innerHTML = textos[setor];
+    }
+
+    // 4. Sistema Interativo de Pull-up (Hover, Foco e Toque/Clique)
+    const pullupBalao = document.getElementById('pullup-balao');
+    const pullupTitulo = document.getElementById('pullup-titulo');
+    const pullupTexto = document.getElementById('pullup-texto');
+    const pullupFechar = document.getElementById('pullup-fechar');
+    let termoAtivo = null;
+
+    function abrirPullup(elemento) {
+      termoAtivo = elemento;
+      pullupTitulo.textContent = elemento.getAttribute('data-titulo');
+      pullupTexto.textContent = elemento.getAttribute('data-desc');
+      pullupBalao.classList.remove('oculto');
+
+      const rect = elemento.getBoundingClientRect();
+      const balaoRect = pullupBalao.getBoundingClientRect();
+      const margem = 12;
+
+      // Posiciona acima do termo (pull-up); se não couber no topo da tela, posiciona abaixo
+      let top = rect.top + window.scrollY - balaoRect.height - margem;
+      if (rect.top - balaoRect.height - margem < 75) {
+        top = rect.bottom + window.scrollY + margem;
+      }
+
+      let left = rect.left + window.scrollX + (rect.width / 2) - (balaoRect.width / 2);
+      const maxLeft = window.innerWidth - balaoRect.width - 16;
+      if (left < 16) left = 16;
+      if (left > maxLeft) left = maxLeft;
+
+      pullupBalao.style.top = top + 'px';
+      pullupBalao.style.left = left + 'px';
+    }
+
+    function fecharPullup() {
+      pullupBalao.classList.add('oculto');
+      termoAtivo = null;
+    }
+
+    // Delegação de eventos para funcionar inclusive nos conteúdos dinâmicos (abas e diagnóstico)
+    document.addEventListener('mouseover', (e) => {
+      const alvo = e.target.closest('.termo-pullup');
+      if (alvo) abrirPullup(alvo);
+    });
+
+    document.addEventListener('focusin', (e) => {
+      const alvo = e.target.closest('.termo-pullup');
+      if (alvo) abrirPullup(alvo);
+    });
+
+    document.addEventListener('click', (e) => {
+      const alvo = e.target.closest('.termo-pullup');
+      if (alvo) {
+        e.stopPropagation();
+        if (termoAtivo === alvo && !pullupBalao.classList.contains('oculto')) {
+          fecharPullup();
+        } else {
+          abrirPullup(alvo);
+        }
+      } else if (!e.target.closest('#pullup-balao')) {
+        fecharPullup();
+      }
+    });
+
+    pullupFechar.addEventListener('click', fecharPullup);
+    window.addEventListener('resize', fecharPullup);
+
+    // 5. Banco de 10 Questões da Avaliação
+    const questoes = [
+      {
+        pergunta: "1. De acordo com os fundamentos da automação industrial, como se define corretamente a automação?",
+        opcoes: [
+          "Uso exclusivo de ferramentas manuais para aumentar o esforço físico do operador.",
+          "Tecnologia que integra sistemas mecânicos, eletroeletrônicos e computacionais na operação e no controle autônomo da produção.",
+          "Substituição completa de todos os motores elétricos por engrenagens mecânicas sem sensores.",
+          "Processo administrativo voltado apenas para a contabilidade da fábrica."
+        ],
+        correta: 1,
+        explicacao: "A automação industrial combina mecânica, eletroeletrônica e computação (como CLPs e sensores) para operar e controlar processos produtivos com mínima intervenção humana."
+      },
+      {
+        pergunta: "2. Em um sistema automatizado industrial, qual é a função específica dos sensores e dos atuadores, respectivamente?",
+        opcoes: [
+          "Sensores executam força mecânica; atuadores apenas exibem gráficos na tela.",
+          "Sensores tomam decisões lógicas sozinhos; atuadores medem temperatura e pressão.",
+          "Sensores coletam informações físicas do processo (temperatura, posição, pressão); atuadores convertem sinais de comando em ação física (movimento, abertura de válvulas).",
+          "Ambos têm exatamente a mesma função elétrica dentro do painel."
+        ],
+        correta: 2,
+        explicacao: "Sensores funcionam como os órgãos dos sentidos da máquina (entradas do CLP), enquanto atuadores (motores, cilindros, válvulas) executam a ação física no processo (saídas)."
+      },
+      {
+        pergunta: "3. Como a Mecatrônica é definida no contexto da engenharia e da automação industrial?",
+        opcoes: [
+          "Apenas o conserto mecânico de automóveis antigos.",
+          "A integração sinérgica entre mecânica de precisão, eletroeletrônica, controle automático e computação aplicada a máquinas e processos.",
+          "O estudo isolado de circuitos eletrônicos sem nenhuma parte móvel.",
+          "Uma linguagem de programação usada exclusivamente para criar páginas web."
+        ],
+        correta: 1,
+        explicacao: "A mecatrônica nasce da fusão integrada entre mecânica, eletroeletrônica e computação/controle, permitindo criar sistemas inteligentes como robôs e máquinas CNC."
+      },
+      {
+        pergunta: "4. Qual das alternativas apresenta exemplos típicos de aplicação da mecatrônica na manufatura moderna?",
+        opcoes: [
+          "Torno manual sem escala digital e furadeira de bancada acionada por alavanca simples.",
+          "Máquinas-ferramenta CNC, robôs industriais articulados e sistemas de inspeção por visão computacional.",
+          "Planilhas impressas em papel e transporte manual por carrinhos de mão.",
+          "Caldeiras a lenha controladas visualmente sem termômetros."
+        ],
+        correta: 1,
+        explicacao: "Centros CNC, robôs industriais e câmeras de visão acopladas a atuadores de rejeição combinam estrutura mecânica, eletrônica de potência e controle computacional."
+      },
+      {
+        pergunta: "5. Qual é a definição técnica de processo de manufatura?",
+        opcoes: [
+          "Apenas o transporte de produtos prontos do estoque para o caminhão.",
+          "O conjunto de operações físicas, químicas, mecânicas ou de montagem que transformam matérias-primas em produtos acabados com maior valor agregado.",
+          "A venda de insumos brutos sem qualquer transformação industrial.",
+          "O descarte de resíduos industriais após o uso."
+        ],
+        correta: 1,
+        explicacao: "Manufaturar significa transformar matérias-primas em bens ou componentes úteis por meio de operações controladas de conformação, usinagem, mistura, envase ou montagem."
+      },
+      {
+        pergunta: "6. Na análise do processo de manufatura ALIMENTÍCIO, qual requisito técnico é determinante para a escolha de sensores, atuadores e painéis?",
+        opcoes: [
+          "Utilização de materiais que enferrujam facilmente para reduzir custos.",
+          "Conformidade sanitária, resistência à lavagem frequente (grau de proteção IP67/IP69K) e alta velocidade de envase/embalagem.",
+          "Operação lenta e totalmente manual para evitar o uso de esteiras.",
+          "Ausência total de controle de temperatura e peso."
+        ],
+        correta: 1,
+        explicacao: "A indústria alimentícia exige materiais sanitários (como aço inox), proteção contra jatos de água/produtos químicos (washdown) e alta cadência de produção."
+      },
+      {
+        pergunta: "7. No setor AUTOMOTIVO, qual aplicação mecatrônica garante que cada parafuso estrutural de um veículo seja apertado com a força exata e registrado no histórico do carro?",
+        opcoes: [
+          "Chave de boca manual sem medição.",
+          "Parafusadeiras eletrônicas servocontroladas com controle de torque e ângulo interligadas ao sistema de rastreabilidade (MES).",
+          "Cilindros pneumáticos sem regulagem de pressão.",
+          "Soldagem manual sem máscara de proteção."
+        ],
+        correta: 1,
+        explicacao: "Parafusadeiras eletrônicas inteligentes controlam torque e ângulo de giro em tempo real e enviam os dados ao sistema supervisório para rastreabilidade de segurança."
+      },
+      {
+        pergunta: "8. Qual característica define principalmente os processos de manufatura do setor METALMECÂNICO?",
+        opcoes: [
+          "Envase estéril de vacinas em ampolas de vidro.",
+          "Transformação de metais por usinagem CNC, corte a laser, conformação, dobra e soldagem com alta precisão dimensional.",
+          "Pasteurização de leite e fermentação de bebidas.",
+          "Impressão de bulas farmacêuticas em papel."
+        ],
+        correta: 1,
+        explicacao: "O setor metalmecânico foca na conformação, corte, usinagem e união de metais, exigindo alta rigidez mecânica, servocontrole e precisão micrométrica."
+      },
+      {
+        pergunta: "9. No setor FARMACÊUTICO, por que sistemas de visão artificial e leitura de códigos DataMatrix são amplamente integrados às linhas mecatrônicas?",
+        opcoes: [
+          "Para decorar as caixas de medicamentos com cores variadas.",
+          "Para garantir rastreabilidade rigorosa de lote, integridade dos comprimidos no blister e cumprimento das Boas Práticas de Fabricação (BPF).",
+          "Para aumentar o contato manual dos operadores com os medicamentos.",
+          "Para dispensar o controle de qualidade antes da distribuição."
+        ],
+        correta: 1,
+        explicacao: "A indústria farmacêutica exige controle absoluto contra contaminação e erros de rotulagem, utilizando câmeras de visão e rejeição pneumática instantânea."
+      },
+      {
+        pergunta: "10. Ao comparar um processo de manufatura discreta (ex: automotivo) com um processo contínuo/em batelada (ex: bebidas ou fármacos), qual afirmação está correta?",
+        opcoes: [
+          "Na manufatura discreta produzem-se unidades individuais identificáveis com intensa movimentação mecânica; nos processos contínuos/batelada transformam-se fluidos ou receitas sob controle rigoroso de variáveis como temperatura, vazão e pressão.",
+          "Processos contínuos não utilizam sensores nem CLPs.",
+          "A manufatura discreta não utiliza atuadores eletropneumáticos nem robôs.",
+          "Não existe diferença entre fabricar um automóvel e produzir um xarope farmacêutico."
+        ],
+        correta: 0,
+        explicacao: "Enquanto a manufatura discreta manipula peças individuais (montagem, usinagem, solda), processos contínuos e em batelada controlam fluxos, misturas e reações físico-químicas."
+      }
+    ];
+
+    let respostasUsuario = new Array(questoes.length).fill(null);
+
+    function renderizarQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      questoes.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'questao-card';
+        card.id = 'questao-' + idx;
+
+        let opcoesHTML = '';
+        q.opcoes.forEach((opcao, opIdx) => {
+          const letra = String.fromCharCode(65 + opIdx);
+          opcoesHTML += `
+            <button class="opcao-btn" id="q${idx}-op${opIdx}" onclick="selecionarOpcao(${idx}, ${opIdx})">
+              <span class="opcao-letra">${letra}</span>
+              <span class="opcao-texto">${opcao}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="questao-titulo">${q.pergunta}</div>
+          <div class="opcoes-lista">${opcoesHTML}</div>
+          <div class="feedback-questao oculto" id="feedback-${idx}"></div>
+        `;
+        container.appendChild(card);
+      });
+      atualizarProgresso();
+    }
+
+    function selecionarOpcao(qIdx, opIdx) {
+      if (respostasUsuario[qIdx] !== null) return;
+
+      respostasUsuario[qIdx] = opIdx;
+      const questao = questoes[qIdx];
+      const botoes = document.querySelectorAll(`#questao-${qIdx} .opcao-btn`);
+      const feedbackEl = document.getElementById(`feedback-${qIdx}`);
+
+      botoes.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === questao.correta) {
+          btn.classList.add('correta');
+        } else if (i === opIdx && opIdx !== questao.correta) {
+          btn.classList.add('incorreta');
+        }
+      });
+
+      feedbackEl.classList.remove('oculto');
+      if (opIdx === questao.correta) {
+        feedbackEl.className = 'feedback-questao acerto';
+        feedbackEl.innerHTML = `<strong>&#10004; Resposta Correta!</strong> ${questao.explicacao}`;
+      } else {
+        const letraCerta = String.fromCharCode(65 + questao.correta);
+        feedbackEl.className = 'feedback-questao erro';
+        feedbackEl.innerHTML = `<strong>&#10008; Resposta Incorreta.</strong> A alternativa correta é a <strong>${letraCerta}</strong>. ${questao.explicacao}`;
+      }
+
+      atualizarProgresso();
+    }
+
+    function atualizarProgresso() {
+      const respondidas = respostasUsuario.filter(r => r !== null).length;
+      const acertos = respostasUsuario.reduce((acc, resp, idx) => {
+        return acc + (resp === questoes[idx].correta ? 1 : 0);
+      }, 0);
+
+      document.getElementById('texto-progresso').textContent = `Respondidas: ${respondidas} de ${questoes.length}`;
+      document.getElementById('placar-parcial').textContent = `Acertos: ${acertos}`;
+      document.getElementById('barraProgresso').style.width = `${(respondidas / questoes.length) * 100}%`;
+    }
+
+    function finalizarQuiz() {
+      const respondidas = respostasUsuario.filter(r => r !== null).length;
+      const painel = document.getElementById('painel-resultado');
+
+      if (respondidas < questoes.length) {
+        painel.className = 'painel-resultado aviso';
+        painel.innerHTML = `<strong>Atenção:</strong> Você respondeu ${respondidas} de ${questoes.length} questões. Responda todas antes de calcular a pontuação final!`;
+        painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const acertos = respostasUsuario.reduce((acc, resp, idx) => {
+        return acc + (resp === questoes[idx].correta ? 1 : 0);
+      }, 0);
+      const nota = (acertos / questoes.length) * 100;
+
+      let mensagemDesempenho = '';
+      let classeNota = '';
+
+      if (nota >= 80) {
+        mensagemDesempenho = 'Excelente! Você demonstrou pleno domínio na análise dos sistemas automatizados e dos processos de manufatura industrial.';
+        classeNota = 'excelente';
+      } else if (nota >= 60) {
+        mensagemDesempenho = 'Bom desempenho! Revise os comentários das questões em que houve dúvida para consolidar as características de cada setor.';
+        classeNota = 'bom';
+      } else {
+        mensagemDesempenho = 'Recomendamos revisar os tópicos 1 e 2 da aula e refazer a atividade para fortalecer sua análise dos processos industriais.';
+        classeNota = 'revisar';
+      }
+
+      painel.className = `painel-resultado ${classeNota}`;
+      painel.innerHTML = `
+        <h3>Resultado Final da Avaliação</h3>
+        <div class="nota-grande">${acertos} / ${questoes.length} <span>(${nota.toFixed(0)}%)</span></div>
+        <p>${mensagemDesempenho}</p>
+      `;
+      painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function reiniciarQuiz() {
+      respostasUsuario = new Array(questoes.length).fill(null);
+      const painel = document.getElementById('painel-resultado');
+      painel.className = 'painel-resultado oculto';
+      painel.innerHTML = '';
+      renderizarQuiz();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderizarQuiz);
+  </script>
+</body>
+</html>
